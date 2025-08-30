@@ -5,12 +5,12 @@ Showcasing Machine Learning projects - ISTA implementation of LASSO
 ## Overview
 This repository contains the implementation of **ISTA** (Iterative Shrinkage-Thresholding Algorithm) to compute solution for LASSO problems by solving:
 
-$\arg\min_{{w}\in \R^d, b \in \R} \sum_{i=1}^n { (x_i^T {w} + b - {y}_i)^2 } + \lambda \sum_{j=1}^d |{w}_j|$
+$\arg\min_{{w}\in R^d, b \in R} \sum_{i=1}^n { (x_i^T w + b - y_i)^2 } + \lambda \sum_{j=1}^d |{w}_j|$
 
 Where:
-  • $\sum_{i=1}^n { (x_i^T {w} + b - {y}_i)^2 }$ is the sum of squared error
-  • $\lambda$ is the regularization parameter
-  • $ \lambda \sum_{j=1}^d |{w}_j|$ is the L1 norm
+- $\sum_{i=1}^n { (x_i^T w + b - y_i)^2 }$ is the sum of squared error-
+- $\lambda$ is the regularization parameter
+- $\lambda \sum_{j=1}^d |{w}_j|$ is the L1 norm
 
 ISTA (Iterative Shrinkage-Thresholding Algorithm) is a gradient-based optimization method specifically designed for problems like LASSO regression. It performs proximal gradient descent, combining gradient descent on the smooth squared error term with a proximal (soft-thresholding) operator for the non-smooth L1 penalty.
 
@@ -23,28 +23,26 @@ This project demonstrates:
 
 ## Part 1 - Implement ISTA
 ### Features
-  •  **step**: Calculated the updated bias and weights, with the given regularization constant, $\lambda$, and step size, $\eta$, by
-    ○ Updated the bias team and weights via gradient descent
-    ○ Applied the soft thresholding function to the updated weights as an L1 penalty to promote sparsity.
-  
-  • ** loss **: Calculated the loss which is the sum of the squared error and the L1 penalty
-  • ** train **: With the given convergence threshold, train the model until the both the weights and bias converged, or until the loss no longer decrease
+- **step**: Calculated the updated bias and weights, with the given regularization constant, $\lambda$, and step size, $\eta$, by
+    * Updated the bias team and weights via gradient descent
+    * Applied the soft thresholding function to the updated weights as an L1 penalty to promote sparsity.
+- **loss**: Calculated the loss which is the sum of the squared error and the L1 penalty
+- **train**: With the given convergence threshold, train the model until the both the weights and bias converged, or until the loss no longer decrease
 
 
 ## Part 2 - Solving LASSO on synthetic data
 ### Data
 The predictor variable, $X$, has a dimension of 500x1000 (i.e. $x_i \in R^{1000}$) generated using a normal distribution with a mean of 1.5 and a standard deviation of 1.
 The response data, $Y$, are generated according to the model $y_i = w^T x_i + \epsilon_i$ where $\epsilon_i \sim \mathcal{N}(0, 1)$ and 
-\begin{align}
-        w_j = \begin{cases} j/k & \text{if } j \in \{1,\dots,k\} \\
-        0 & \text{otherwise}
-        \end{cases}\label{eqn:lasso-model}
-\end{align}
+
+$w_j = j/k$   if $j \in$ {1,...,$k$}
+
+$w_j = 0$     otherwise
 
 ### Regularization Path
 We started with a large $\lambda$ such that al the weights are zero. For each consecutive solution, we initialized the algorithm with the previous solution and decreased $\lambda$ by a factor of 2, until nearly all the features are chosen.
 
-![Regularization Path](images/Part1-RegPath.png)
+![Regularization Path](images/Part1_RegPath.png)
 
 On the left side of the plot, it shows less regularization when lambda is low, and number of non-zeros is high (more features are selected).On the left side of the plot, it shows that when lambda is high, the weight is heavily regularized, the number of non-zeros is low (very few features are selected).
 
@@ -57,22 +55,22 @@ The data consist of local crime statistics for 1,994 US communities, with 95 fea
 
 ### Regularization Path
 We picked 5 input variables to plot the regularization paths:
-  • agePct12t29 - percentage of population that is 12-29 in age
-  • pctWSocSec - percentage of households with social security income in 1989
-  • pctUrban - percentage of people living in areas classified as urban
-  • agePct65up - percentage of population that is 65 and over in age
-  • Householdsize - mean people per household
+- agePct12t29: percentage of population that is 12-29 in age
+- pctWSocSec: percentage of households with social security income in 1989
+- pctUrban: percentage of people living in areas classified as urban
+- agePct65up: percentage of population that is 65 and over in age
+- Householdsize: mean people per household
 
-![Regularization Path](images/Part2-RegPath.png)
+![Regularization Path](images/Part2_RegPath.png)
 
-Variable agePct12t29 remains nonzero longer (i.e., require higher lambda to be shrunk to zero) have stronger relationship or higher correlation to the crime rates, while pctWSocSec that go to zero earliest have the weakest or redundant signals.
+We can see that variable agePct12t29 remains nonzero longer (i.e., require higher lambda to be shrunk to zero) have stronger relationship or higher correlation to the crime rates, while pctWSocSec that go to zero earliest have the weakest or redundant signals.
 
-### Train and Test Mean Squared Error vs $\Lambda$
+### Train and Test Mean Squared Error vs $\lambda$
 We plotted the mean squared error on the train and test data as a function of $\lambda$:
 
 ![Regularization Path](images/Part2_MSEvsLambda.png)
 
-We can see that both train and test MSE start to increase as log($\lambda) approaches around 30, and even more sharply when log($\lambda) approach 100. It signals that the model becomes too simple by shrinking coefficients excessively. This leads to underfitting, and the model no longer captures the underlying patterns.
+We can see that both train and test MSE start to increase as log($\lambda$) approaches around 30, and even more sharply when log($\lambda$) approach 100. It signals that the model becomes too simple by shrinking coefficients excessively. This leads to underfitting, and the model no longer captures the underlying patterns.
 
 
 ## Installation / Setup
